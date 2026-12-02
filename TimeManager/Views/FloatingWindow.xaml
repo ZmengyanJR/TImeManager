@@ -1,0 +1,103 @@
+<Window x:Class="TimeManager.Views.FloatingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="悬浮计时"
+        Width="232" Height="54"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" ShowActivated="False"
+        ResizeMode="NoResize">
+    <Window.Resources>
+        <!-- 悬浮圆形菜单按钮（主页/设置/退出） -->
+        <Style x:Key="FloatCircleButton" TargetType="Button">
+            <Setter Property="Width" Value="54"/>
+            <Setter Property="Height" Value="54"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Ellipse x:Name="circle" Fill="{DynamicResource ButtonFillBrush}"
+                                     Stroke="{DynamicResource PanelStrokeBrush}" StrokeThickness="1.5"/>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="circle" Property="Fill" Value="{DynamicResource ButtonFillHoverBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="circle" Property="Fill" Value="{DynamicResource ButtonFillPressedBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 小标签框（天数 / 倒计时 / 现在） -->
+        <Style x:Key="ChipBorder" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource ButtonFillBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource PanelStrokeBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="7,2"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="ChipText" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource AccentGreenBrush}"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <!-- 悬浮计时条 -->
+        <Border x:Name="HostBorder" Background="{DynamicResource PanelBgBrush}"
+                BorderBrush="{DynamicResource PanelStrokeBrush}" BorderThickness="1"
+                CornerRadius="12" Cursor="Hand"
+                MouseEnter="HostBorder_MouseEnter" MouseLeave="HostBorder_MouseLeave"
+                MouseLeftButtonDown="HostBorder_MouseLeftButtonDown">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <!-- 第一行：秒表 / 倒计时 / 系统时间 -->
+                <StackPanel x:Name="Row1" Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Border Style="{StaticResource ChipBorder}">
+                        <TextBlock x:Name="Chip1Text" Text="00天" Style="{StaticResource ChipText}" FontFamily="Consolas"/>
+                    </Border>
+                    <TextBlock x:Name="Time1" Text="00:00:00.0" Foreground="{DynamicResource TextPrimaryBrush}"
+                               FontSize="24" FontFamily="Consolas" VerticalAlignment="Center"/>
+                </StackPanel>
+                <!-- 第二行：双计时同时进行时显示倒计时 -->
+                <StackPanel x:Name="Row2" Orientation="Horizontal" HorizontalAlignment="Center"
+                            Margin="0,5,0,0" Visibility="Collapsed">
+                    <Border Style="{StaticResource ChipBorder}">
+                        <TextBlock x:Name="Chip2Text" Text="倒计时" Style="{StaticResource ChipText}"/>
+                    </Border>
+                    <TextBlock x:Name="Time2" Text="00:00:00" Foreground="{DynamicResource TextPrimaryBrush}"
+                               FontSize="24" FontFamily="Consolas" VerticalAlignment="Center"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- 悬浮时向上弹出的圆形菜单 -->
+        <Popup x:Name="MenuPopup" PlacementTarget="{Binding ElementName=HostBorder}"
+               Placement="Top" VerticalOffset="-6"
+               AllowsTransparency="True" StaysOpen="True" PopupAnimation="Fade">
+            <Border x:Name="MenuPanel" Background="{DynamicResource PanelBgBrush}"
+                    BorderBrush="{DynamicResource PanelStrokeBrush}" BorderThickness="1"
+                    CornerRadius="30" Padding="9"
+                    MouseEnter="MenuPanel_MouseEnter" MouseLeave="MenuPanel_MouseLeave">
+                <StackPanel Orientation="Horizontal">
+                    <Button Style="{StaticResource FloatCircleButton}" Content="&#xE80F;"
+                            ToolTip="回到主页" Click="HomeButton_Click"/>
+                    <Button Style="{StaticResource FloatCircleButton}" Content="&#xE713;"
+                            ToolTip="设置" Margin="10,0,0,0" Click="SettingsButton_Click"/>
+                    <Button Style="{StaticResource FloatCircleButton}" Content="&#xE7E8;"
+                            ToolTip="退出" Margin="10,0,0,0"
+                            Foreground="{DynamicResource DangerRedBrush}" Click="ExitButton_Click"/>
+                </StackPanel>
+            </Border>
+        </Popup>
+    </Grid>
+</Window>

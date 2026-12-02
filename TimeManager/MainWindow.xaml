@@ -1,0 +1,55 @@
+﻿<Window x:Class="TimeManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TimeManager"
+        xmlns:views="clr-namespace:TimeManager.Views"
+        mc:Ignorable="d"
+        Title="TIMER" Height="640" Width="400" Icon="app.ico"
+        Background="{DynamicResource WindowBgBrush}"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanMinimize" WindowStyle="None"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+    <Window.Resources>
+        <!-- 页面切换箭头：无背景，悬浮时图标变绿 -->
+        <Style x:Key="SwitchArrowButton" TargetType="Button">
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource AccentGreenBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource TextDimBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="321*"/>
+            <ColumnDefinition Width="79*"/>
+        </Grid.ColumnDefinitions>
+        <!-- 页面一：计时器（秒表） -->
+        <views:StopwatchPage x:Name="StopwatchPage" Grid.ColumnSpan="2"/>
+
+        <!-- 页面二：倒计时 -->
+        <views:CountdownPage x:Name="CountdownPage" Visibility="Collapsed" Grid.ColumnSpan="2"/>
+
+        <!-- 页面切换箭头 -->
+        <Button x:Name="SwitchButton" Content="&#x203A;" Click="SwitchButton_Click"
+                Style="{StaticResource SwitchArrowButton}" FontSize="30" FontWeight="Bold"
+                Width="40" Height="60"
+                HorizontalAlignment="Left" VerticalAlignment="Center" Margin="35,0,0,0" Grid.Column="1"/>
+    </Grid>
+</Window>

@@ -1,0 +1,7 @@
+D:\personalprogram\VSIDE\DoNET\Timer\TimeManager.exe
+D:\personalprogram\VSIDE\DoNET\Timer\Resources\The Flood.mp3
+D:\personalprogram\VSIDE\DoNET\Timer\Resources\青石巷.mp3
+D:\personalprogram\VSIDE\DoNET\Timer\TimeManager.dll
+D:\personalprogram\VSIDE\DoNET\Timer\TimeManager.deps.json
+D:\personalprogram\VSIDE\DoNET\Timer\TimeManager.runtimeconfig.json
+D:\personalprogram\VSIDE\DoNET\Timer\TimeManager.pdb
