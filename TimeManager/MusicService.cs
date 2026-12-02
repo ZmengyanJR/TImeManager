@@ -60,9 +60,8 @@ namespace TimeManager
         /// <summary>当前正在播放的文件路径；未播放为 null</summary>
         public static string? PlayingPath => _playingPath;
 
-        /// <summary>音乐资源文件夹；默认为程序目录下的 Resources</summary>
-        public static string MusicFolder { get; private set; } =
-            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources");
+        /// <summary>音乐资源文件夹；默认为空，由用户在设置中指定</summary>
+        public static string MusicFolder { get; private set; } = "";
 
         // 设置音乐资源文件夹（路径合法性由调用方校验）
         public static void SetFolder(string path)

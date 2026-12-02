@@ -257,7 +257,7 @@
                     </Border>
                     <ListBox x:Name="MusicList" Style="{StaticResource TrackList}" Height="112"
                              SelectionChanged="MusicList_SelectionChanged"/>
-                    <TextBlock x:Name="MusicEmptyHint" Text="暂无音乐：请将音频文件放入 Resources 文件夹"
+                    <TextBlock x:Name="MusicEmptyHint" Text="暂无音乐：请先设置音乐文件夹"
                                Foreground="{DynamicResource TextDimBrush}" FontSize="12"
                                HorizontalAlignment="Center" Margin="0,8,0,0"/>
                 </StackPanel>
@@ -337,7 +337,7 @@
                              Background="Transparent" VerticalAlignment="Center" FontSize="12"
                              Foreground="{DynamicResource TextSecondaryBrush}"
                              CaretBrush="{DynamicResource TextSecondaryBrush}"
-                             ToolTip="音乐资源文件夹路径，输入后按回车应用"
+                             ToolTip="音乐文件夹路径：输入后按回车保存，留空表示未设置"
                              KeyDown="MusicFolderBox_KeyDown"/>
                 </Border>
             </Grid>

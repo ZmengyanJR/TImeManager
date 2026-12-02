@@ -55,7 +55,8 @@ namespace TimeManager
             ThemeManager.Apply(SettingsStore.Current.IsNight);
             MusicService.SetMode((PlayMode)SettingsStore.Current.PlayModeIndex);
             MusicService.SetVolume(SettingsStore.Current.Volume);
-            if (!string.IsNullOrWhiteSpace(SettingsStore.Current.MusicFolder))
+            if (!string.IsNullOrWhiteSpace(SettingsStore.Current.MusicFolder)
+                && System.IO.Directory.Exists(SettingsStore.Current.MusicFolder))
             {
                 MusicService.SetFolder(SettingsStore.Current.MusicFolder);
             }

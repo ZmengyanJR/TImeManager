@@ -188,11 +188,19 @@ namespace TimeManager.Views
             }
         }
 
-        // 校验并应用音乐文件夹：无效路径提示且不生效，有效则刷新列表并保存
+        // 校验并应用音乐文件夹：无效路径提示且不生效，有效则刷新列表并保存；留空表示清除
         private void ApplyMusicFolder()
         {
             string dir = MusicFolderBox.Text.Trim().Trim('"');
-            if (string.IsNullOrEmpty(dir) || !Directory.Exists(dir))
+            if (string.IsNullOrEmpty(dir))
+            {
+                MusicService.SetFolder("");
+                SettingsStore.Current.MusicFolder = "";
+                SettingsStore.Save(SettingsStore.Current);
+                LoadMusicList();
+                return;
+            }
+            if (!Directory.Exists(dir))
             {
                 ThemeDialog.Show("提示", "文件夹不存在，请检查路径是否正确");
                 return;
@@ -201,6 +209,17 @@ namespace TimeManager.Views
             SettingsStore.Current.MusicFolder = dir;
             SettingsStore.Save(SettingsStore.Current);
             LoadMusicList();
+        }
+
+        // 关闭弹窗时保存输入框中尚未应用的音乐文件夹
+        private void ApplyMusicFolderOnClose()
+        {
+            string dir = MusicFolderBox.Text.Trim().Trim('"');
+            if (dir == MusicService.MusicFolder) return;
+            if (dir.Length == 0 || Directory.Exists(dir))
+            {
+                ApplyMusicFolder();
+            }
         }
 
         // ===== 播放控制（音量 / 暂停继续） =====
@@ -410,6 +429,7 @@ namespace TimeManager.Views
 
         private void OkButton_Click(object sender, RoutedEventArgs e)
         {
+            ApplyMusicFolderOnClose();
             Close();
         }
 

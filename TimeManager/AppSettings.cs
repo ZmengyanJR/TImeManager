@@ -9,7 +9,7 @@ namespace TimeManager
     {
         public bool IsNight { get; set; } = true;
         public int PlayModeIndex { get; set; }   // 0=单曲循环 1=随机 2=顺序
-        public string MusicFolder { get; set; } = ""; // 自定义音乐资源文件夹（空 = 默认 Resources）
+        public string MusicFolder { get; set; } = ""; // 用户选择的音乐文件夹（空 = 未设置）
         public int Volume { get; set; } = 100;
         public int OpacityPercent { get; set; } = 100;
         public long StopwatchTicks { get; set; }          // 秒表累计时间
