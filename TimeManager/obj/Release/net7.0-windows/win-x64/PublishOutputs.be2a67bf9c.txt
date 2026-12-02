@@ -1,6 +1,3 @@
-D:\personalprogram\VSIDE\DoNET\Timer\TimeManager.pdb
-D:\personalprogram\VSIDE\DoNET\Timer\Resources\The Flood.mp3
-D:\personalprogram\VSIDE\DoNET\Timer\Resources\青石巷.mp3
 D:\personalprogram\VSIDE\DoNET\Timer\D3DCompiler_47_cor3.dll
 D:\personalprogram\VSIDE\DoNET\Timer\PenImc_cor3.dll
 D:\personalprogram\VSIDE\DoNET\Timer\PresentationNative_cor3.dll

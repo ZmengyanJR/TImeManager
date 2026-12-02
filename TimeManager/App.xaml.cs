@@ -60,6 +60,8 @@ namespace TimeManager
                 MusicService.SetFolder(SettingsStore.Current.MusicFolder);
             }
 
+            // 手动创建主窗口：构造内直接进入悬浮模式，启动不显示主面板
+            MainWindow = new MainWindow();
             base.OnStartup(e);
         }
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -17,7 +18,8 @@ namespace TimeManager.Views
         private readonly FloatingWindow? _floating;
         private static readonly FontFamily Mdl2Font = new FontFamily("Segoe MDL2 Assets");
         private IReadOnlyList<(string Name, string Path)> _tracks = Array.Empty<(string, string)>();
-        private bool _loadingList;      // 预选中正在播放的曲目时不触发播放逻辑
+        private bool _loadingList;
+        private string _searchText = "";      // 预选中正在播放的曲目时不触发播放逻辑
         private int _selectedIndex = 1; // 默认显示外观模式
 
         public SettingsDialog(FloatingWindow? floating)
@@ -37,6 +39,7 @@ namespace TimeManager.Views
             }
             SelectOption(_selectedIndex);
             RefreshModeSelection();
+            RefreshAutoStart();
         }
 
         public static void Open(FloatingWindow? floating)
@@ -92,6 +95,11 @@ namespace TimeManager.Views
         {
             _loadingList = true;
             _tracks = MusicService.GetTracks();
+            // 搜索过滤：名称包含关键词（不区分大小写）
+            if (_searchText.Length > 0)
+            {
+                _tracks = _tracks.Where(t => t.Name.Contains(_searchText, StringComparison.OrdinalIgnoreCase)).ToList();
+            }
             MusicList.Items.Clear();
             foreach (var (name, _) in _tracks)
             {
@@ -99,7 +107,13 @@ namespace TimeManager.Views
             }
 
             string? playing = MusicService.PlayingPath;
-            if (playing != null)
+            if (_searchText.Length > 0 && MusicList.Items.Count > 0)
+            {
+                // 搜索时定位到第一条匹配结果
+                MusicList.SelectedIndex = 0;
+                MusicList.ScrollIntoView(MusicList.SelectedItem);
+            }
+            else if (playing != null)
             {
                 for (int i = 0; i < _tracks.Count; i++)
                 {
@@ -114,6 +128,13 @@ namespace TimeManager.Views
 
             MusicEmptyHint.Visibility = MusicList.Items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
             _loadingList = false;
+        }
+
+        // 搜索框：实时过滤并定位到匹配音乐
+        private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            _searchText = SearchBox.Text.Trim();
+            LoadMusicList();
         }
 
         // 点击曲目播放；再次点击同一曲目停止
@@ -336,6 +357,32 @@ namespace TimeManager.Views
             DayButton.Foreground = ThemeManager.IsNight ? text : accent;
         }
 
+        // ===== 开机自启动（注册表 Run 键，仅当前用户） =====
+        private const string RunKeyPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
+        private const string RunValueName = "TimeManager";
+        private bool _autoStart;
+
+        private void RefreshAutoStart()
+        {
+            using (var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(RunKeyPath))
+            {
+                _autoStart = key?.GetValue(RunValueName) is string v && v == Environment.ProcessPath;
+            }
+            AutoStartButton.Content = _autoStart ? "已开启" : "已关闭";
+            AutoStartButton.BorderBrush = Res(_autoStart ? "AccentGreenBrush" : "PanelStrokeBrush");
+            AutoStartButton.Foreground = Res(_autoStart ? "AccentGreenBrush" : "TextSecondaryBrush");
+        }
+
+        private void AutoStartButton_Click(object sender, RoutedEventArgs e)
+        {
+            using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(RunKeyPath))
+            {
+                if (_autoStart) key.DeleteValue(RunValueName, false);
+                else key.SetValue(RunValueName, Environment.ProcessPath!);
+            }
+            RefreshAutoStart();
+        }
+
         // ===== 3. 修改透明度 =====
 
         // 滑轴实时调整悬浮窗不透明度
@@ -358,6 +405,7 @@ namespace TimeManager.Views
         {
             SelectOption(_selectedIndex);
             RefreshModeSelection();
+            RefreshAutoStart();
         }
 
         private void OkButton_Click(object sender, RoutedEventArgs e)

@@ -31,5 +31,3 @@ d:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\obj\Debug\net7.0-windows\
 d:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\obj\Debug\net7.0-windows\Views\ThemeDialog.g.cs
 d:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\obj\Debug\net7.0-windows\Views\SettingsDialog.baml
 d:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\obj\Debug\net7.0-windows\Views\SettingsDialog.g.cs
-d:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\bin\Debug\net7.0-windows\Resources\The Flood.mp3
-d:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\bin\Debug\net7.0-windows\Resources\青石巷.mp3

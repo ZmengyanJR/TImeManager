@@ -1,10 +1,7 @@
-D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\bin\Release\net7.0-windows\Resources\The Flood.mp3
-D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\bin\Release\net7.0-windows\Resources\青石巷.mp3
 D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\bin\Release\net7.0-windows\TimeManager.exe
 D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\bin\Release\net7.0-windows\TimeManager.deps.json
 D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\bin\Release\net7.0-windows\TimeManager.runtimeconfig.json
 D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\bin\Release\net7.0-windows\TimeManager.dll
-D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\bin\Release\net7.0-windows\TimeManager.pdb
 D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\obj\Release\net7.0-windows\TimeManager.csproj.AssemblyReference.cache
 D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\obj\Release\net7.0-windows\Views\FloatingWindow.baml
 D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\obj\Release\net7.0-windows\Views\SettingsDialog.baml
@@ -30,6 +27,5 @@ D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\obj\Release\net7.0-window
 D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\obj\Release\net7.0-windows\TimeManager.csproj.CoreCompileInputs.cache
 D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\obj\Release\net7.0-windows\TimeManager.dll
 D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\obj\Release\net7.0-windows\refint\TimeManager.dll
-D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\obj\Release\net7.0-windows\TimeManager.pdb
 D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\obj\Release\net7.0-windows\TimeManager.genruntimeconfig.cache
 D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\obj\Release\net7.0-windows\ref\TimeManager.dll

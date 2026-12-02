@@ -1,4 +1,4 @@
-﻿﻿using System;
+﻿﻿﻿﻿﻿﻿using System;
 using System.Windows;
 using TimeManager.Views;
 
@@ -39,6 +39,9 @@ namespace TimeManager
 
             // 主题切换时也保存，异常退出后设置不丢
             ThemeManager.ThemeChanged += () => SettingsStore.Save(CollectState());
+
+            // 启动优先显示悬浮条，不显示主面板
+            EnterFloatMode();
         }
 
         // 关于弹窗：版本与应用信息

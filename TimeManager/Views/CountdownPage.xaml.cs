@@ -149,6 +149,27 @@ namespace TimeManager.Views
             }
         }
 
+        // 供悬浮窗控制：暂停/继续、结束（回到选择）、重新开始（恢复本次设置的时长）
+        public void TogglePause()
+        {
+            if (IsCounting) StartPauseButton_Click(StartPauseButton, new RoutedEventArgs());
+        }
+
+        public void EndTimer() => ResetToPicker();
+
+        public void RestartTimer()
+        {
+            if (_total <= TimeSpan.Zero) return;
+            _stopwatch.Restart();
+            _uiTimer.Start();
+            PickerPanel.Visibility = Visibility.Collapsed;
+            RunningPanel.Visibility = Visibility.Visible;
+            RemainingText.Text = FormatTime(_total);
+            StartPauseButton.Content = "暂停";
+            StartPauseButton.Foreground = Res("PauseOrangeBrush");
+            CancelButton.IsEnabled = true;
+        }
+
         // 开始 / 暂停 / 继续
         private void StartPauseButton_Click(object sender, RoutedEventArgs e)
         {

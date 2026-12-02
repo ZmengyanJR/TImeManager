@@ -7,16 +7,27 @@
     <UseWPF>true</UseWPF>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <Version>1.0.0</Version>
+    <!-- 只保留中文卫星资源程序集，去掉其余 11 种语言；后续需要其他语言时在此追加 -->
+    <SatelliteResourceLanguages>zh-Hans;zh-Hant</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <!-- 发布配置：不生成调试符号，减小包体 -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
   </PropertyGroup>
 
   <!-- 窗口/任务栏图标资源 -->
   <ItemGroup>
-    <Resource Include="app.ico"/>
+    <Resource Include="app.ico" />
   </ItemGroup>
 
-  <!-- 音乐等资源文件：放入 Resources 文件夹，生成时拷贝到输出目录 -->
+  <!-- 音乐等资源文件：放入 Resources 文件夹，生成时拷贝到输出目录（发布包不含音乐，运行时手动放入） -->
   <ItemGroup>
-    <None Update="Resources\**\*" CopyToOutputDirectory="PreserveNewest"/>
+    <None Update="Resources\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Resources\" />
   </ItemGroup>
 
 </Project>

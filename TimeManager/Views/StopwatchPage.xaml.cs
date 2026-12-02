@@ -40,6 +40,9 @@ namespace TimeManager.Views
         /// <summary>秒表是否正在走时</summary>
         public bool IsCounting => _stopwatch.IsRunning;
 
+        /// <summary>是否有进行中的秒表会话（含暂停中），悬浮窗据此保持显示</summary>
+        public bool HasSession => IsCounting || CurrentElapsed > TimeSpan.Zero;
+
         public StopwatchPage()
         {
             InitializeComponent();
@@ -99,6 +102,21 @@ namespace TimeManager.Views
                 LapResetButton.Content = "计次";
                 LapResetButton.IsEnabled = true;
             }
+        }
+
+        // 供悬浮窗控制：暂停/继续、结束清零、重新开始
+        public void ToggleRunning() => StartStopButton_Click(StartStopButton, new RoutedEventArgs());
+
+        public void EndTimer()
+        {
+            if (_stopwatch.IsRunning) ToggleRunning();
+            LapResetButton_Click(LapResetButton, new RoutedEventArgs());
+        }
+
+        public void RestartTimer()
+        {
+            EndTimer();
+            ToggleRunning();
         }
 
         // 开始 / 停止

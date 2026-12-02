@@ -1,8 +1,7 @@
 <Application x:Class="TimeManager.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace:TimeManager"
-             StartupUri="MainWindow.xaml">
+             xmlns:local="clr-namespace:TimeManager">
     <Application.Resources>
         <!-- ===== 主题色板：默认夜间，ThemeManager 可动态切换为日间 ===== -->
         <SolidColorBrush x:Key="WindowBgBrush" Color="#16181D"/>

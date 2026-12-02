@@ -186,6 +186,32 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <!-- 深色细滚动条（仅本窗口内生效） -->
+        <Style TargetType="ScrollBar">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Width" Value="8"/>
+            <Setter Property="Margin" Value="4,0,0,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Grid Background="{TemplateBinding Background}">
+                            <Track x:Name="PART_Track" IsDirectionReversed="True">
+                                <Track.Thumb>
+                                    <Thumb>
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border x:Name="thumb" Background="{DynamicResource PanelStrokeBrush}"
+                                                        CornerRadius="4" Margin="1,2"/>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Window.Resources>
 
     <Border Background="{DynamicResource PanelBgBrush}" BorderBrush="{DynamicResource PanelStrokeBrush}"
@@ -214,9 +240,22 @@
 
             <!-- 选项对应的具体设置面板（固定高度，切换不跳动） -->
             <Grid Width="280" Height="176" Margin="0,14,0,0">
-                <!-- 1. 播放音乐：音乐列表 -->
+                <!-- 1. 播放音乐：搜索 + 音乐列表 -->
                 <StackPanel x:Name="MusicPanel" Visibility="Collapsed">
-                    <ListBox x:Name="MusicList" Style="{StaticResource TrackList}" Height="146"
+                    <Border CornerRadius="8" Background="{DynamicResource ButtonFillBrush}"
+                            BorderBrush="{DynamicResource PanelStrokeBrush}" BorderThickness="1" Margin="0,0,0,6">
+                        <StackPanel Orientation="Horizontal" Margin="8,2">
+                            <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="12"
+                                       Foreground="{DynamicResource TextDimBrush}" VerticalAlignment="Center"/>
+                            <TextBox x:Name="SearchBox" MinHeight="22" Margin="6,0,0,0" BorderThickness="0"
+                                     Background="Transparent" VerticalAlignment="Center" FontSize="12"
+                                     Foreground="{DynamicResource TextSecondaryBrush}"
+                                     CaretBrush="{DynamicResource TextSecondaryBrush}"
+                                     ToolTip="搜索音乐（包含关键词即可）" Width="240"
+                                     TextChanged="SearchBox_TextChanged"/>
+                        </StackPanel>
+                    </Border>
+                    <ListBox x:Name="MusicList" Style="{StaticResource TrackList}" Height="112"
                              SelectionChanged="MusicList_SelectionChanged"/>
                     <TextBlock x:Name="MusicEmptyHint" Text="暂无音乐：请将音频文件放入 Resources 文件夹"
                                Foreground="{DynamicResource TextDimBrush}" FontSize="12"
@@ -231,8 +270,13 @@
                         <Button x:Name="NightButton" Content="夜间模式" Style="{StaticResource ModePill}"
                                 Margin="12,0,0,0" Click="NightButton_Click"/>
                     </StackPanel>
-                    <TextBlock Text="" Foreground="{DynamicResource TextDimBrush}" FontSize="12"
-                               Margin="0,16,0,0" HorizontalAlignment="Center"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,16,0,0">
+                        <TextBlock Text="开机自启动" Foreground="{DynamicResource TextSecondaryBrush}"
+                                   FontSize="13" VerticalAlignment="Center"/>
+                        <Button x:Name="AutoStartButton" Style="{StaticResource ModePill}"
+                                Margin="12,0,0,0" ToolTip="登录 Windows 后自动运行（直接进入悬浮模式）"
+                                Click="AutoStartButton_Click"/>
+                    </StackPanel>
                 </StackPanel>
 
                 <!-- 3. 修改透明度：滑轴 -->
@@ -270,7 +314,7 @@
                                VerticalAlignment="Center" Margin="6,0,0,0"/>
                 </StackPanel>
                 <Slider x:Name="VolumeSlider" Grid.Column="1" Style="{StaticResource TransSlider}"
-                        Width="130" Minimum="0" Maximum="100" Value="100" Margin="10,0"
+                        Width="130" Minimum="0" Maximum="100" Margin="10,0"
                         VerticalAlignment="Center" ToolTip="音量"
                         ValueChanged="VolumeSlider_ValueChanged"/>
                 <Button x:Name="PlayPauseButton" Grid.Column="2" Style="{StaticResource IconButton}"

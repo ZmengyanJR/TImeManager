@@ -207,6 +207,37 @@ namespace TimeManager
             }
         }
 
+        // 手动切歌：按列表顺序循环，与播放模式无关
+        public static void SwitchTrack(bool next)
+        {
+            var tracks = GetTracks();
+            if (tracks.Count == 0) return;
+            if (_playingPath == null)
+            {
+                Play(tracks[0].Path);
+                return;
+            }
+            int index = 0;
+            for (int i = 0; i < tracks.Count; i++)
+            {
+                if (tracks[i].Path == _playingPath) { index = i; break; }
+            }
+            index = (index + (next ? 1 : -1) + tracks.Count) % tracks.Count;
+            Play(tracks[index].Path);
+        }
+
+        // 未播放时默认播放第一首；播放中暂停，暂停中继续
+        public static void PlayOrToggle()
+        {
+            if (_playingPath == null)
+            {
+                var tracks = GetTracks();
+                if (tracks.Count > 0) Play(tracks[0].Path);
+            }
+            else if (_paused) Resume();
+            else Pause();
+        }
+
         // 根据当前模式解析下一首；单曲循环返回当前曲目
         private static string? ResolveNextTrack()
         {

@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel;
+using System.IO;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
@@ -13,7 +14,6 @@ namespace TimeManager.Views
     public partial class FloatingWindow : Window
     {
         private const double SingleRowHeight = 54;
-        private const double TwoRowHeight = 82;
 
         private StopwatchPage? _stopwatchPage;
         private CountdownPage? _countdownPage;
@@ -21,6 +21,8 @@ namespace TimeManager.Views
         private readonly DispatcherTimer _closeTimer;
         private bool _suppressPopup; // 拖动期间不弹出菜单
         private bool _allowClose;    // 退出应用时允许直接关闭悬浮窗
+        private const string PauseGlyph = "\xE769";
+        private const string PlayGlyph = "\xE768";
 
         public event Action? ReturnRequested;
         public event Action? SettingsRequested;
@@ -54,39 +56,132 @@ namespace TimeManager.Views
         // 按运行状态刷新显示：双计时两行并排，单计时单行，空闲显示系统时间
         private void RefreshTime()
         {
-            bool stopwatchActive = _stopwatchPage != null && _stopwatchPage.IsCounting;
-            bool countdownActive = _countdownPage != null && _countdownPage.IsCounting;
+            // 第一行固定为当前时间（样式不变）；计时行在其下方增减
+            Chip1Text.Text = "现在";
+            Time1.Text = DateTime.Now.ToString(@"HH\:mm\:ss");
+            DateText.Text = DateTime.Now.ToString("MM-dd ddd");
 
-            if (stopwatchActive && countdownActive)
+            bool sw = _stopwatchPage!.HasSession;
+            bool cd = _countdownPage!.IsCounting;
+
+            // 第二行：秒表（含暂停中）
+            Row2.Visibility = sw ? Visibility.Visible : Visibility.Collapsed;
+            if (sw)
             {
-                Row2.Visibility = Visibility.Visible;
-                Height = TwoRowHeight;
-                Chip1Text.Text = DaysText(_stopwatchPage!.CurrentElapsed);
-                Time1.Text = _stopwatchPage.CurrentElapsed.ToString(@"hh\:mm\:ss\.f");
-                Chip2Text.Text = "倒计时";
-                Time2.Text = _countdownPage!.CurrentRemaining.ToString(@"hh\:mm\:ss");
+                Chip2Text.Text = DaysText(_stopwatchPage.CurrentElapsed);
+                Time2.Text = _stopwatchPage.CurrentElapsed.ToString(@"hh\:mm\:ss\.f");
+                Btn2Pause.Content = _stopwatchPage.IsCounting ? PauseGlyph : PlayGlyph;
             }
-            else if (stopwatchActive)
+
+            // 第三行：倒计时
+            Row3.Visibility = cd ? Visibility.Visible : Visibility.Collapsed;
+            if (cd)
             {
-                Row2.Visibility = Visibility.Collapsed;
-                Height = SingleRowHeight;
-                Chip1Text.Text = DaysText(_stopwatchPage!.CurrentElapsed);
-                Time1.Text = _stopwatchPage.CurrentElapsed.ToString(@"hh\:mm\:ss\.f");
+                Chip3Text.Text = "倒计时";
+                Time3.Text = _countdownPage.CurrentRemaining.ToString(@"hh\:mm\:ss");
+                Btn3Pause.Content = _countdownPage.IsActivelyRunning ? PauseGlyph : PlayGlyph;
             }
-            else if (countdownActive)
+
+            RefreshMusicRow();
+            // 高度仅在目标值变化时设置，避免每 tick 重复布局造成闪烁
+            double targetHeight = SingleRowHeight + (sw ? 28 : 0) + (cd ? 28 : 0)
+                + (MusicRow.Visibility == Visibility.Visible ? 34 : 0);
+            if (Math.Abs(Height - targetHeight) > 0.5)
             {
-                Row2.Visibility = Visibility.Collapsed;
-                Height = SingleRowHeight;
-                Chip1Text.Text = "倒计时";
-                Time1.Text = _countdownPage!.CurrentRemaining.ToString(@"hh\:mm\:ss");
+                Height = targetHeight;
+            }
+        }
+
+        // ===== 行内控制按钮：第二行秒表，第三行倒计时 =====
+        private void Row2Pause_Click(object sender, RoutedEventArgs e)
+        {
+            _stopwatchPage?.ToggleRunning();
+            RefreshTime();
+        }
+
+        private void Row2Stop_Click(object sender, RoutedEventArgs e)
+        {
+            _stopwatchPage?.EndTimer();
+            RefreshTime();
+        }
+
+        private void Row2Restart_Click(object sender, RoutedEventArgs e)
+        {
+            _stopwatchPage?.RestartTimer();
+            RefreshTime();
+        }
+
+        private void Row3Pause_Click(object sender, RoutedEventArgs e)
+        {
+            _countdownPage?.TogglePause();
+            RefreshTime();
+        }
+
+        private void Row3Stop_Click(object sender, RoutedEventArgs e)
+        {
+            _countdownPage?.EndTimer();
+            RefreshTime();
+        }
+
+        private void Row3Restart_Click(object sender, RoutedEventArgs e)
+        {
+            _countdownPage?.RestartTimer();
+            RefreshTime();
+        }
+
+        // ===== 音乐控制行 =====
+        private bool _musicRowOn; // 用户点过音乐按钮后保持显示
+
+        private void RefreshMusicRow()
+        {
+            MusicRow.Visibility = (_musicRowOn || MusicService.PlayingPath != null)
+                ? Visibility.Visible : Visibility.Collapsed;
+            if (MusicRow.Visibility != Visibility.Visible) return;
+            MusicNameText.Text = MusicService.PlayingPath != null
+                ? Path.GetFileNameWithoutExtension(MusicService.PlayingPath) : "未在播放";
+            MusicPlayPauseBtn.Content = MusicService.IsPlaying ? PauseGlyph : PlayGlyph;
+            MusicModeBtn.Content = MusicService.Mode == PlayMode.RepeatOne ? "\xE8ED"
+                : MusicService.Mode == PlayMode.Shuffle ? "\xE8B1" : "\xE8EE";
+        }
+
+        private void MusicButton_Click(object sender, RoutedEventArgs e)
+        {
+            // 再点一次：停止播放并移除音乐行
+            if (_musicRowOn || MusicService.PlayingPath != null)
+            {
+                MusicService.Stop();
+                _musicRowOn = false;
             }
             else
             {
-                Row2.Visibility = Visibility.Collapsed;
-                Height = SingleRowHeight;
-                Chip1Text.Text = "现在";
-                Time1.Text = DateTime.Now.ToString(@"HH\:mm\:ss");
+                _musicRowOn = true;
+                MusicService.PlayOrToggle();
             }
+            RefreshMusicRow();
+        }
+
+        private void MusicMode_Click(object sender, RoutedEventArgs e)
+        {
+            MusicService.CycleMode();
+            RefreshMusicRow();
+        }
+
+        private void MusicPrev_Click(object sender, RoutedEventArgs e)
+        {
+            MusicService.SwitchTrack(false);
+            RefreshMusicRow();
+        }
+
+        private void MusicNext_Click(object sender, RoutedEventArgs e)
+        {
+            MusicService.SwitchTrack(true);
+            RefreshMusicRow();
+        }
+
+        private void MusicPlayPause_Click(object sender, RoutedEventArgs e)
+        {
+            MusicService.PlayOrToggle();
+            RefreshMusicRow();
         }
 
         private static string DaysText(TimeSpan t) => ((int)t.TotalDays).ToString("00") + "天";
