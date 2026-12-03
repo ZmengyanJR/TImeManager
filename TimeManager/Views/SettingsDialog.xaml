@@ -277,6 +277,13 @@
                                 Margin="12,0,0,0" ToolTip="登录 Windows 后自动运行（直接进入悬浮模式）"
                                 Click="AutoStartButton_Click"/>
                     </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,16,0,0">
+                        <TextBlock Text="频谱可视化" Foreground="{DynamicResource TextSecondaryBrush}"
+                                   FontSize="13" VerticalAlignment="Center"/>
+                        <Button x:Name="SpectrumButton" Style="{StaticResource ModePill}"
+                                Margin="12,0,0,0" ToolTip="捕获系统扬声器音频，在悬浮窗显示动态频谱柱"
+                                Click="SpectrumButton_Click"/>
+                    </StackPanel>
                 </StackPanel>
 
                 <!-- 3. 修改透明度：滑轴 -->

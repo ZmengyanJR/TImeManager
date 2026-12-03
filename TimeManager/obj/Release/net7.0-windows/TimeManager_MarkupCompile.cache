@@ -10,11 +10,11 @@ none
 false
 TRACE;RELEASE;NET;NET7_0;NETCOREAPP
 D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\App.xaml
-6-1889340585
+7-58776717
 
-111300533673
-198-651932399
-MainWindow.xaml;Views\CountdownPage.xaml;Views\FloatingWindow.xaml;Views\SettingsDialog.xaml;Views\StopwatchPage.xaml;Views\ThemeDialog.xaml;
+141049321653
+2141310809398
+MainWindow.xaml;Views\CountdownPage.xaml;Views\FloatingWindow.xaml;Views\SettingsDialog.xaml;Views\SpectrumVisualizer.xaml;Views\StopwatchPage.xaml;Views\ThemeDialog.xaml;
 
 False
 

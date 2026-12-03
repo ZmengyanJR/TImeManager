@@ -40,6 +40,7 @@ namespace TimeManager.Views
             SelectOption(_selectedIndex);
             RefreshModeSelection();
             RefreshAutoStart();
+            RefreshSpectrum();
         }
 
         public static void Open(FloatingWindow? floating)
@@ -402,6 +403,21 @@ namespace TimeManager.Views
             RefreshAutoStart();
         }
 
+        // ===== 频谱可视化（系统扬声器音频柱状律动） =====
+        private void RefreshSpectrum()
+        {
+            bool on = SpectrumService.IsEnabled;
+            SpectrumButton.Content = on ? "已开启" : "已关闭";
+            SpectrumButton.BorderBrush = Res(on ? "AccentGreenBrush" : "PanelStrokeBrush");
+            SpectrumButton.Foreground = Res(on ? "AccentGreenBrush" : "TextSecondaryBrush");
+        }
+
+        private void SpectrumButton_Click(object sender, RoutedEventArgs e)
+        {
+            SpectrumService.SetEnabled(!SpectrumService.IsEnabled);
+            RefreshSpectrum();
+        }
+
         // ===== 3. 修改透明度 =====
 
         // 滑轴实时调整悬浮窗不透明度
@@ -425,6 +441,7 @@ namespace TimeManager.Views
             SelectOption(_selectedIndex);
             RefreshModeSelection();
             RefreshAutoStart();
+            RefreshSpectrum();
         }
 
         private void OkButton_Click(object sender, RoutedEventArgs e)

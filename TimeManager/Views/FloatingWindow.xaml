@@ -1,6 +1,7 @@
 <Window x:Class="TimeManager.Views.FloatingWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:TimeManager.Views"
         Title="悬浮计时"
         Width="300" Height="54"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent"
@@ -169,6 +170,10 @@
                                 Width="22" Height="20" FontSize="12"
                                 ToolTip="下一首" Click="MusicNext_Click"/>
                     </StackPanel>
+                </Grid>
+                <!-- 频谱可视化行：开启后显示，捕获系统扬声器音频绘制柱状律动 -->
+                <Grid x:Name="SpectrumRow" Margin="0,6,0,0" Visibility="Collapsed" Height="40">
+                    <local:SpectrumVisualizer x:Name="SpectrumViz"/>
                 </Grid>
             </StackPanel>
         </Border>

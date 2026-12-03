@@ -302,3 +302,13 @@ d:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\obj\Release\net7.0-window
 d:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\obj\Release\net7.0-windows\win-x64\refint\TimeManager.dll
 d:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\obj\Release\net7.0-windows\win-x64\TimeManager.genruntimeconfig.cache
 d:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\obj\Release\net7.0-windows\win-x64\ref\TimeManager.dll
+D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\bin\Release\net7.0-windows\win-x64\FftSharp.dll
+D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\bin\Release\net7.0-windows\win-x64\NAudio.dll
+D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\bin\Release\net7.0-windows\win-x64\NAudio.Asio.dll
+D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\bin\Release\net7.0-windows\win-x64\NAudio.Core.dll
+D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\bin\Release\net7.0-windows\win-x64\NAudio.Midi.dll
+D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\bin\Release\net7.0-windows\win-x64\NAudio.Wasapi.dll
+D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\bin\Release\net7.0-windows\win-x64\NAudio.WinForms.dll
+D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\bin\Release\net7.0-windows\win-x64\NAudio.WinMM.dll
+D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\obj\Release\net7.0-windows\win-x64\Views\SpectrumVisualizer.baml
+D:\personalprogram\VSIDE\DoNET\TimeManager\TimeManager\obj\Release\net7.0-windows\win-x64\Views\SpectrumVisualizer.g.cs

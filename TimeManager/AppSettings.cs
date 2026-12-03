@@ -12,6 +12,7 @@ namespace TimeManager
         public string MusicFolder { get; set; } = ""; // 用户选择的音乐文件夹（空 = 未设置）
         public int Volume { get; set; } = 100;
         public int OpacityPercent { get; set; } = 100;
+        public bool SpectrumEnabled { get; set; }       // 频谱可视化开关
         public long StopwatchTicks { get; set; }          // 秒表累计时间
         public bool StopwatchRunning { get; set; }        // 退出时是否正在走时
         public long CountdownRemainingTicks { get; set; } // 倒计时剩余时间（未开始时为 0）

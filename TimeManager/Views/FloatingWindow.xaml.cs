@@ -30,6 +30,7 @@ namespace TimeManager.Views
         public FloatingWindow()
         {
             InitializeComponent();
+            SpectrumService.Changed += () => Dispatcher.Invoke(RefreshTime);
             _uiTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(50) };
             _uiTimer.Tick += (_, _) => RefreshTime();
             _closeTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(180) };
@@ -61,8 +62,11 @@ namespace TimeManager.Views
             Time1.Text = DateTime.Now.ToString(@"HH\:mm\:ss");
             DateText.Text = DateTime.Now.ToString("MM-dd ddd");
 
-            bool sw = _stopwatchPage!.HasSession;
-            bool cd = _countdownPage!.IsCounting;
+            // 页面尚未 Attach（如初始化阶段频谱开关事件先触发 RefreshTime）时跳过，避免空引用
+            if (_stopwatchPage == null || _countdownPage == null) return;
+
+            bool sw = _stopwatchPage.HasSession;
+            bool cd = _countdownPage.IsCounting;
 
             // 第二行：秒表（含暂停中）
             Row2.Visibility = sw ? Visibility.Visible : Visibility.Collapsed;
@@ -83,9 +87,18 @@ namespace TimeManager.Views
             }
 
             RefreshMusicRow();
+
+            // 频谱行：开启后显示并按最新采样刷新
+            SpectrumRow.Visibility = SpectrumService.IsEnabled ? Visibility.Visible : Visibility.Collapsed;
+            if (SpectrumRow.Visibility == Visibility.Visible)
+            {
+                SpectrumViz.Update(SpectrumService.Latest);
+            }
+
             // 高度仅在目标值变化时设置，避免每 tick 重复布局造成闪烁
             double targetHeight = SingleRowHeight + (sw ? 28 : 0) + (cd ? 28 : 0)
-                + (MusicRow.Visibility == Visibility.Visible ? 34 : 0);
+                + (MusicRow.Visibility == Visibility.Visible ? 34 : 0)
+                + (SpectrumRow.Visibility == Visibility.Visible ? 40 : 0);
             if (Math.Abs(Height - targetHeight) > 0.5)
             {
                 Height = targetHeight;

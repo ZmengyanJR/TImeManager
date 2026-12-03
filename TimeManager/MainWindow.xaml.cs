@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿using System;
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿using System;
 using System.Windows;
 using TimeManager.Views;
 
@@ -36,9 +36,11 @@ namespace TimeManager
             _floating.Opacity = Math.Clamp(state.OpacityPercent, 20, 100) / 100.0;
             StopwatchPage.RestoreState(new TimeSpan(state.StopwatchTicks), state.StopwatchRunning);
             CountdownPage.RestoreState(new TimeSpan(state.CountdownRemainingTicks), state.CountdownRunning);
+            SpectrumService.SetEnabled(state.SpectrumEnabled);
 
-            // 主题切换时也保存，异常退出后设置不丢
+            // 主题切换 / 频谱开关变化时也保存，异常退出后设置不丢
             ThemeManager.ThemeChanged += () => SettingsStore.Save(CollectState());
+            SpectrumService.Changed += () => SettingsStore.Save(CollectState());
 
             // 启动优先显示悬浮条，不显示主面板
             EnterFloatMode();
@@ -67,6 +69,7 @@ namespace TimeManager
                 MusicFolder = MusicService.MusicFolder,
                 Volume = MusicService.Volume,
                 OpacityPercent = (int)Math.Round(_floating.Opacity * 100),
+                SpectrumEnabled = SpectrumService.IsEnabled,
                 StopwatchTicks = StopwatchPage.CurrentElapsed.Ticks,
                 StopwatchRunning = StopwatchPage.IsCounting,
                 CountdownRemainingTicks = CountdownPage.IsCounting ? CountdownPage.CurrentRemaining.Ticks : 0,
@@ -137,8 +140,9 @@ namespace TimeManager
         protected override void OnClosed(EventArgs e)
         {
             base.OnClosed(e);
+            SettingsStore.Save(CollectState());   // 先保存（频谱仍为开启态）
             MusicService.Shutdown();
-            SettingsStore.Save(CollectState());
+            SpectrumService.Shutdown();
             Application.Current.Shutdown();
         }
     }
